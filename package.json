@@ -1,0 +1,15 @@
+{
+  "name": "ai-developer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "cd client &amp;&amp; npm run dev",
+    "dev:server": "cd server &amp;&amp; npm run dev",
+    "install:all": "npm install &amp;&amp; cd client &amp;&amp; npm install &amp;&amp; cd ../server &amp;&amp; npm install",
+    "build": "cd client &amp;&amp; npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
