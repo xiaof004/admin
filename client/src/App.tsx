@@ -6,6 +6,7 @@ import AdminLogin from './pages/admin/Login';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminProjects from './pages/admin/Projects';
 import AdminProfile from './pages/admin/Profile';
+import AdminNotes from './pages/admin/Notes';
 import AdminLayout from './components/admin/AdminLayout';
 import ParticleBackground from './components/ParticleBackground';
 import MouseParticles from './components/MouseParticles';
@@ -31,6 +32,7 @@ function App() {
           <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
             <Route index element={<AdminDashboard />} />
             <Route path="projects" element={<AdminProjects />} />
+            <Route path="articles" element={<AdminNotes />} />
             <Route path="profile" element={<AdminProfile />} />
           </Route>
         </Routes>

@@ -1,6 +1,7 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Github, Mail } from 'lucide-react';
+import { Menu, X, Github } from 'lucide-react';
+import EmailButton from './common/EmailButton';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,8 +17,12 @@ const Navbar = () => {
 
   const navItems = [
     { label: '首页', href: '#home' },
-    { label: '作品', href: '#projects' },
-    { label: '技能', href: '#skills' },
+    { label: '关于', href: '#about' },
+    { label: '解决问题', href: '#what-i-build' },
+    { label: '项目', href: '#projects' },
+    { label: '架构', href: '#architecture' },
+    { label: '实验室', href: '#ai-lab' },
+    { label: '岗位', href: '#career-fit' },
     { label: '联系', href: '#contact' },
   ];
 
@@ -53,19 +58,14 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-4">
           <a
-            href="https://github.com"
+            href="https://github.com/xiaof004?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-full hover:bg-white/10 transition-colors"
           >
             <Github size={20} />
           </a>
-          <a
-            href="mailto:hello@example.com"
-            className="p-2 rounded-full hover:bg-white/10 transition-colors"
-          >
-            <Mail size={20} />
-          </a>
+          <EmailButton className="p-2 rounded-full hover:bg-white/10 transition-colors" />
         </div>
 
         <button

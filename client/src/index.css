@@ -176,3 +176,9 @@ body {
   background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
   border: 1px solid rgba(0, 212, 255, 0.3);
 }
+
+/* Fix select dropdown options visibility on dark theme */
+select option {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}

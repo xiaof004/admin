@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, Github, Linkedin, ChevronDown, Sparkles, Code2, Brain, Zap } from 'lucide-react';
+import {
+  ArrowRight, Github, ChevronDown, Sparkles, Code2, MessageCircle,
+} from 'lucide-react';
 import Navbar from '../components/Navbar';
 import HeroScene from '../components/HeroScene';
 import ProjectCard from '../components/ProjectCard';
-import SkillsSphere from '../components/SkillsSphere';
+import SkillsMatrix from '../components/SkillsMatrix';
+import AboutMe from '../components/AboutMe';
+import WhatIBuild from '../components/WhatIBuild';
+import ProjectArchitecture from '../components/ProjectArchitecture';
+import DevelopmentJourney from '../components/DevelopmentJourney';
+import AILab from '../components/AILab';
+import CareerFit from '../components/CareerFit';
+import AINotes from '../components/AINotes';
+import ProjectHighlights from '../components/ProjectHighlights';
+import EmailButton from '../components/common/EmailButton';
 import { Project, Profile } from '../types';
 import api from '../utils/api';
 
@@ -16,6 +27,8 @@ const defaultProjects: Project[] = [
     description: '基于RAG架构的医院智能知识助手，帮助工作人员快速查询业务知识。',
     fullDescription: '专为医疗行业打造的AI数字员工平台，集成RAG检索增强生成技术，支持医院内部知识库的智能问答、业务流程指导、政策法规查询等功能。通过私有化部署确保数据安全，大幅提升医护人员工作效率。',
     technologies: ['React', 'Node.js', 'Python', 'RAG', 'LLM', 'PostgreSQL'],
+    imageUrl: '',
+    githubUrl: 'https://github.com/xiaof004/smart-hospital-ai-platform',
     status: 'active',
     featured: true,
     order: 1,
@@ -37,12 +50,12 @@ const defaultProjects: Project[] = [
   },
   {
     _id: '3',
-    title: 'AI求职助手',
-    type: 'AI工具',
-    description: '智能分析岗位需求，辅助简历优化。',
-    fullDescription: '基于大语言模型的智能求职辅助工具，能够自动解析岗位JD，提取关键技能要求，针对性优化简历内容。提供面试模拟、薪资谈判建议、职业发展规划等功能，帮助求职者提升面试成功率。',
-    technologies: ['React', 'TypeScript', 'Python', 'LLM', 'TailwindCSS'],
-    status: 'development',
+    title: 'AI个人作品网站 / AI数字分身',
+    type: 'AI应用',
+    description: '你正在浏览的这个网站本身就是项目——右下角AI Agent由Dify驱动。',
+    fullDescription: '一个AI开发者的个人作品官网，集成Dify驱动的AI数字分身，能代表开发者回答项目与技术问题。3D粒子核心、动态交互、完整信息架构，本身就是AI应用工程能力的展示。',
+    technologies: ['React', 'TypeScript', 'Three.js', 'Dify', 'TailwindCSS'],
+    status: 'active',
     featured: true,
     order: 3,
     createdAt: new Date().toISOString(),
@@ -52,20 +65,18 @@ const defaultProjects: Project[] = [
 
 const defaultProfile: Profile = {
   _id: '1',
-  name: '小风',
+  name: 'XiaoFeng',
   title: 'AI Application Developer',
-  titles: ['AI Application Developer', 'AI Agent Builder', 'Full Stack Developer'],
-  bio: '专注AI应用开发、企业自动化流程设计、RAG知识库系统、智能Agent开发。致力于用AI技术为企业创造实际价值，将复杂的技术转化为简单易用的产品。',
+  titles: ['AI Application Developer', 'AI Agent Builder', 'AI Automation Engineer'],
+  bio: '专注于将 AI、Agent、RAG 与自动化工作流转化为真正可以运行的产品。',
   skills: [
     { name: 'AI', level: 90, category: 'AI' },
     { name: 'Python', level: 85, category: 'Backend' },
     { name: 'React', level: 88, category: 'Frontend' },
-    { name: 'Node.js', level: 82, category: 'Backend' },
     { name: 'RAG', level: 90, category: 'AI' },
     { name: 'Agent', level: 85, category: 'AI' },
     { name: 'Dify', level: 88, category: 'AI' },
     { name: 'n8n', level: 80, category: 'Automation' },
-    { name: 'Docker', level: 75, category: 'DevOps' },
   ],
   statistics: {
     projects: 3,
@@ -74,6 +85,8 @@ const defaultProfile: Profile = {
   },
 };
 
+const GITHUB_URL = 'https://github.com/xiaof004';
+
 const Home = () => {
   const [projects, setProjects] = useState<Project[]>(defaultProjects);
   const [profile, setProfile] = useState<Profile>(defaultProfile);
@@ -81,7 +94,6 @@ const Home = () => {
   const [displayText, setDisplayText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Typewriter effect
   useEffect(() => {
     const currentTitle = profile.titles[titleIndex];
     const timeout = setTimeout(() => {
@@ -98,11 +110,9 @@ const Home = () => {
         }
       }
     }, isDeleting ? 50 : 100);
-
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, titleIndex, profile.titles]);
 
-  // Fetch data from API (fallback to defaults)
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -113,7 +123,7 @@ const Home = () => {
         if (projectsRes.data?.length) setProjects(projectsRes.data);
         if (profileRes.data) setProfile(profileRes.data);
       } catch {
-        // Use defaults
+        // 使用默认数据
       }
     };
     fetchData();
@@ -127,7 +137,6 @@ const Home = () => {
       <section id="home" className="relative min-h-screen flex items-center pt-20">
         <div className="max-w-7xl mx-auto px-6 w-full">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left content */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
@@ -172,22 +181,32 @@ const Home = () => {
                 transition={{ delay: 0.7 }}
                 className="text-gray-400 text-lg mb-8 max-w-lg leading-relaxed whitespace-pre-line"
               >
-                {profile.bio}
+                专注于将 AI、Agent、RAG 与自动化工作流转化为真正可以运行的产品。
               </motion.p>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 }}
-                className="flex flex-wrap gap-4 mb-8"
+                className="flex flex-wrap gap-3 mb-8"
               >
                 <a href="#projects" className="btn-primary inline-flex items-center gap-2">
-                  查看作品
-                  <ArrowRight size={20} />
+                  查看我的项目
+                  <ArrowRight size={18} />
                 </a>
-                <a href="#contact" className="btn-secondary inline-flex items-center gap-2">
-                  <Mail size={20} />
-                  联系我
+                <a href="#what-i-build" className="btn-secondary inline-flex items-center gap-2">
+                  了解我的能力
+                </a>
+                <a
+                  href="#ai-agent"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg glass hover:bg-white/10 transition-all text-sm"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.dispatchEvent(new CustomEvent('open-ai-agent'));
+                  }}
+                >
+                  <MessageCircle size={18} className="text-neon-blue" />
+                  与AI Agent交流
                 </a>
               </motion.div>
 
@@ -198,31 +217,17 @@ const Home = () => {
                 className="flex gap-4"
               >
                 <a
-                  href="https://github.com"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-full glass hover:bg-white/10 transition-all hover:scale-110"
                 >
-                  <Github size={24} />
+                  <Github size={22} />
                 </a>
-                <a
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full glass hover:bg-white/10 transition-all hover:scale-110"
-                >
-                  <Linkedin size={24} />
-                </a>
-                <a
-                  href="mailto:hello@example.com"
-                  className="p-3 rounded-full glass hover:bg-white/10 transition-all hover:scale-110"
-                >
-                  <Mail size={24} />
-                </a>
+                <EmailButton className="p-3 rounded-full glass hover:bg-white/10 transition-all hover:scale-110" />
               </motion.div>
             </motion.div>
 
-            {/* Right - 3D Scene */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -233,7 +238,6 @@ const Home = () => {
             </motion.div>
           </div>
 
-          {/* Scroll indicator */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -251,40 +255,16 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Features / Services */}
-      <section className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid md:grid-cols-3 gap-6"
-          >
-            {[
-              { icon: Brain, title: 'AI应用开发', desc: '基于LLM构建智能应用，RAG知识库、AI Agent' },
-              { icon: Zap, title: '自动化流程', desc: '企业工作流自动化，n8n、Dify平台集成' },
-              { icon: Code2, title: '全栈开发', desc: 'React、Node.js、Python端到端产品交付' },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="glass rounded-2xl p-6 hover:glow-blue transition-all duration-300"
-              >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-blue/20 to-neon-purple/20 flex items-center justify-center mb-4">
-                  <item.icon className="text-neon-blue" size={24} />
-                </div>
-                <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                <p className="text-gray-400">{item.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      {/* About Me */}
+      <AboutMe />
 
-      {/* Projects Section */}
+      {/* What I Build */}
+      <WhatIBuild />
+
+      {/* Project Highlights */}
+      <ProjectHighlights />
+
+      {/* Featured Projects */}
       <section id="projects" className="py-20 relative">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
@@ -293,8 +273,13 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
+            <div className="mb-3">
+              <span className="text-xs font-mono tracking-widest text-neon-blue/70 uppercase">
+                Featured Projects
+              </span>
+            </div>
             <h2 className="section-title">
-              精选<span className="gradient-text">作品</span>
+              核心<span className="gradient-text">项目</span>
             </h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
               从企业级AI应用到个人工具，每一个项目都追求技术与产品的完美结合
@@ -309,26 +294,23 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-8"
-          >
-            <h2 className="section-title">
-              技术<span className="gradient-text">技能</span>
-            </h2>
-            <p className="text-gray-400 text-lg">
-              掌握AI时代的核心技术栈
-            </p>
-          </motion.div>
+      {/* Project Architecture */}
+      <ProjectArchitecture />
 
-          <SkillsSphere skills={profile.skills.map(s => s.name)} />
-        </div>
-      </section>
+      {/* Development Journey */}
+      <DevelopmentJourney />
+
+      {/* Skills Matrix */}
+      <SkillsMatrix />
+
+      {/* AI Lab */}
+      <AILab />
+
+      {/* Career Fit */}
+      <CareerFit />
+
+      {/* AI Notes */}
+      <AINotes />
 
       {/* Contact Section */}
       <section id="contact" className="py-20 relative">
@@ -339,9 +321,7 @@ const Home = () => {
             viewport={{ once: true }}
             className="glass rounded-3xl p-8 md:p-12 text-center relative overflow-hidden"
           >
-            {/* Background glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-neon-blue/20 rounded-full blur-3xl" />
-            
             <div className="relative z-10">
               <h2 className="section-title mb-4">
                 让我们<span className="gradient-text">合作</span>
@@ -350,15 +330,9 @@ const Home = () => {
                 无论您是需要企业AI解决方案，还是寻找优秀的技术合伙人，都欢迎与我联系
               </p>
               <div className="flex flex-wrap justify-center gap-4">
+                <EmailButton variant="withText" />
                 <a
-                  href="mailto:hello@example.com"
-                  className="btn-primary inline-flex items-center gap-2"
-                >
-                  <Mail size={20} />
-                  发送邮件
-                </a>
-                <a
-                  href="https://github.com"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-secondary inline-flex items-center gap-2"
@@ -376,13 +350,14 @@ const Home = () => {
       <footer className="py-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} 小风. Built with React + AI
+            © {new Date().getFullYear()} XiaoFeng · AI Application Developer
           </p>
           <div className="flex gap-6">
             <a href="#home" className="text-gray-500 hover:text-white transition-colors text-sm">首页</a>
-            <a href="#projects" className="text-gray-500 hover:text-white transition-colors text-sm">作品</a>
-            <a href="#skills" className="text-gray-500 hover:text-white transition-colors text-sm">技能</a>
-            <a href="/admin" className="text-gray-500 hover:text-neon-blue transition-colors text-sm">管理后台</a>
+            <a href="#projects" className="text-gray-500 hover:text-white transition-colors text-sm">项目</a>
+            <a href="#ai-lab" className="text-gray-500 hover:text-white transition-colors text-sm">实验室</a>
+            <a href="#career-fit" className="text-gray-500 hover:text-white transition-colors text-sm">岗位匹配</a>
+            <a href="#contact" className="text-gray-500 hover:text-white transition-colors text-sm">联系</a>
           </div>
         </div>
       </footer>

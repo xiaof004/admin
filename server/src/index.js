@@ -10,6 +10,7 @@ import profileRoutes from './routes/profile.js';
 import uploadRoutes from './routes/upload.js';
 import visitRoutes from './routes/visits.js';
 import agentRoutes from './routes/agent.js';
+import noteRoutes from './routes/notes.js';
 import { initializeData } from './utils/initData.js';
 
 dotenv.config();
@@ -49,6 +50,7 @@ async function startServer() {
   app.use('/api/upload', uploadRoutes);
   app.use('/api/visits', visitRoutes);
   app.use('/api/agent', agentRoutes);
+  app.use('/api/notes', noteRoutes);
 
   app.get('/api/health', function(req, res) {
     res.json({ status: 'ok', dbConnected: dbConnected });

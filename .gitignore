@@ -32,3 +32,7 @@ npm-debug.log*
 
 # Trae
 .trae/
+
+# Deploy artifacts & binaries
+deploy/artifacts/*.tar.gz
+deploy/*.exe

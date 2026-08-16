@@ -17,6 +17,20 @@ import { memoryStore } from '../utils/memoryStore.js';
 const conversationMap = new Map();
 
 /**
+ * 清洗 LLM 回答，移除思考过程标签
+ * 兼容 <think>...</think>、<thinking>...</thinking>、注释形式的 reasoning 块
+ */
+function stripThinking(text) {
+  if (!text) return '';
+  let cleaned = text
+    .replace(/<think[\s\S]*?<\/think>/gi, '')
+    .replace(/<thinking[\s\S]*?<\/thinking>/gi, '')
+    .replace(/<!--\s*dify-[\s\S]*?-->/g, '')
+    .replace(/^\s*\n+/, '');
+  return cleaned.trim();
+}
+
+/**
  * 本地Mock回复（Dify未配置时的fallback）
  * 根据关键词匹配返回预设回答，展示知识库问答能力
  */
@@ -175,7 +189,8 @@ async function callDifyApi(message, sessionId) {
     conversationMap.set(sessionId, response.data.conversation_id);
   }
 
-  return response.data.answer;
+  // 过滤思考过程标签，只返回正式回答
+  return stripThinking(response.data.answer);
 }
 
 /**

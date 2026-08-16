@@ -9,7 +9,7 @@ class MemoryStore {
         fullDescription: '专为医疗行业打造的AI数字员工平台，集成RAG检索增强生成技术，支持医院内部知识库的智能问答、业务流程指导、政策法规查询等功能。通过私有化部署确保数据安全，大幅提升医护人员工作效率。',
         technologies: ['React', 'Node.js', 'Python', 'RAG', 'LLM', 'PostgreSQL'],
         imageUrl: '',
-        githubUrl: '',
+        githubUrl: 'https://github.com/xiaof004/smart-hospital-ai-platform',
         demoUrl: '',
         status: 'active',
         featured: true,
@@ -35,15 +35,15 @@ class MemoryStore {
       },
       {
         _id: '3',
-        title: 'AI求职助手',
-        type: 'AI工具',
-        description: '智能分析岗位需求，辅助简历优化。',
-        fullDescription: '基于大语言模型的智能求职辅助工具，能够自动解析岗位JD，提取关键技能要求，针对性优化简历内容。提供面试模拟、薪资谈判建议、职业发展规划等功能，帮助求职者提升面试成功率。',
-        technologies: ['React', 'TypeScript', 'Python', 'LLM', 'TailwindCSS'],
+        title: 'AI个人作品网站 / AI数字分身',
+        type: 'AI应用',
+        description: '你正在浏览的这个网站本身就是项目——右下角AI Agent由Dify驱动。',
+        fullDescription: '一个AI开发者的个人作品官网，集成Dify驱动的AI数字分身，能代表开发者回答项目与技术问题。3D粒子核心、动态交互、完整信息架构，本身就是AI应用工程能力的展示。',
+        technologies: ['React', 'TypeScript', 'Three.js', 'Dify', 'TailwindCSS'],
         imageUrl: '',
-        githubUrl: '',
+        githubUrl: 'https://github.com/xiaof004',
         demoUrl: '',
-        status: 'development',
+        status: 'active',
         featured: true,
         order: 3,
         createdAt: new Date().toISOString(),
@@ -53,13 +53,13 @@ class MemoryStore {
 
     this.profile = {
       _id: '1',
-      name: '小风',
+      name: 'XiaoFeng',
       title: 'AI Application Developer',
-      titles: ['AI Application Developer', 'AI Agent Builder', 'Full Stack Developer'],
-      bio: '专注AI应用开发、企业自动化流程设计、RAG知识库系统、智能Agent开发。\n致力于用AI技术为企业创造实际价值，将复杂的技术转化为简单易用的产品。',
+      titles: ['AI Application Developer', 'AI Agent Builder', 'AI Automation Engineer'],
+      bio: '专注于将 AI、Agent、RAG 与自动化工作流转化为真正可以运行的产品。',
       avatar: '',
-      email: 'hello@example.com',
-      github: 'https://github.com',
+      email: 'xiaof004@gmail.com',
+      github: 'https://github.com/xiaof004',
       linkedin: '',
       twitter: '',
       skills: [
@@ -71,7 +71,6 @@ class MemoryStore {
         { name: 'Agent', level: 85, category: 'AI' },
         { name: 'Dify', level: 88, category: 'AI' },
         { name: 'n8n', level: 80, category: 'Automation' },
-        { name: 'Docker', level: 75, category: 'DevOps' },
       ],
       statistics: {
         projects: 3,
@@ -87,6 +86,91 @@ class MemoryStore {
         password: process.env.ADMIN_PASSWORD || 'admin123',
       },
     ];
+
+    this.notes = [
+      {
+        _id: '1',
+        title: 'RAG到底解决了什么问题？',
+        date: '2025-11',
+        readTime: '4分钟',
+        tags: ['RAG', 'LLM'],
+        excerpt: 'RAG并不是让模型本身变得更聪明，而是让模型能够在回答问题时访问外部知识，从而避免幻觉、提升专业领域的回答准确率。',
+        content: '',
+      },
+      {
+        _id: '2',
+        title: 'AI Agent和Workflow有什么区别？',
+        date: '2025-11',
+        readTime: '5分钟',
+        tags: ['Agent', 'Workflow', 'Architecture'],
+        excerpt: 'Workflow是预定义的固定流程，Agent是模型自主决定下一步动作。两者各有适用场景，关键看任务是否可预先拆解。',
+        content: '',
+      },
+      {
+        _id: '3',
+        title: 'Dify和n8n分别适合解决什么问题？',
+        date: '2025-10',
+        readTime: '6分钟',
+        tags: ['Dify', 'n8n', 'Automation'],
+        excerpt: 'Dify擅长构建AI应用与Agent，n8n擅长系统集成与流程编排。两者结合可以覆盖从AI能力到业务流程的完整链路。',
+        content: '',
+      },
+      {
+        _id: '4',
+        title: '企业为什么需要AI数字员工？',
+        date: '2025-10',
+        readTime: '5分钟',
+        tags: ['Enterprise', 'AI', 'Product'],
+        excerpt: 'AI数字员工不是替代人，而是替代重复性、规则性的脑力劳动，让员工可以专注于更高价值的判断与决策。',
+        content: '',
+      },
+      {
+        _id: '5',
+        title: 'AI应用工程师应该掌握哪些能力？',
+        date: '2025-09',
+        readTime: '7分钟',
+        tags: ['Career', 'AI', 'Engineering'],
+        excerpt: '不只是会用AI API，还需要理解RAG、Agent架构、Prompt工程、业务建模，以及把AI能力封装成产品的工程能力。',
+        content: '',
+      },
+    ];
+  }
+
+  getNotes() {
+    return this.notes;
+  }
+
+  getNoteById(id) {
+    return this.notes.find(function(n) {
+      return n._id === id;
+    });
+  }
+
+  createNote(data) {
+    const newNote = {
+      _id: Date.now().toString(),
+      ...data,
+    };
+    this.notes.unshift(newNote);
+    return newNote;
+  }
+
+  updateNote(id, data) {
+    const index = this.notes.findIndex(function(n) {
+      return n._id === id;
+    });
+    if (index === -1) return null;
+    this.notes[index] = { ...this.notes[index], ...data };
+    return this.notes[index];
+  }
+
+  deleteNote(id) {
+    const index = this.notes.findIndex(function(n) {
+      return n._id === id;
+    });
+    if (index === -1) return false;
+    this.notes.splice(index, 1);
+    return true;
   }
 
   getProjects() {
